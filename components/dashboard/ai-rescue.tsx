@@ -108,7 +108,7 @@ export default function AIRescue() {
       </div>
 
       <p className="leading-7 text-slate-700">
-        If you've missed deadlines, DeadlineOS uses Gemini AI to
+        If you've missed deadlines, Last Minute Saver uses Gemini AI to
         automatically create a better schedule while keeping your
         priorities in mind.
       </p>

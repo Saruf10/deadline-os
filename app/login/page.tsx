@@ -43,7 +43,7 @@ export default function LoginPage() {
         </h1>
 
         <p className="mt-3 text-muted-foreground">
-          Sign in to continue to DeadlineOS
+          Sign in to continue to Last Minute Saver
         </p>
 
         <Button

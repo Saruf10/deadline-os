@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "DeadlineOS",
+  title: "Last Minute Saver",
   description: "AI Powered Productivity Companion",
 };
 

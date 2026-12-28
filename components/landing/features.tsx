@@ -59,7 +59,7 @@ export default function Features() {
         <SectionTitle
           badge="✨ AI Features"
           title="Everything You Need To Stay Productive"
-          subtitle="DeadlineOS combines AI scheduling, task management and intelligent planning into one modern workspace."
+          subtitle="Last Minute Saver combines AI scheduling, task management and intelligent planning into one modern workspace."
         />
 
         <div className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3">

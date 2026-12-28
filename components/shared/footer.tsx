@@ -25,7 +25,7 @@ export default function Footer() {
           </div>
 
           <p className="text-sm text-muted-foreground">
-            © 2026 DeadlineOS. All rights reserved.
+            © 2026 Last Minute Saver. All rights reserved.
           </p>
         </div>
       </Container>

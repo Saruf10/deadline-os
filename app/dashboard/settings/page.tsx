@@ -16,7 +16,7 @@ export default function SettingsPage() {
         </h1>
 
         <p className="mt-2 text-muted-foreground">
-          Manage your DeadlineOS account.
+          Manage your Last Minute Saver account.
         </p>
       </div>
 
@@ -59,7 +59,7 @@ export default function SettingsPage() {
         </h2>
 
         <p className="mt-3 text-muted-foreground">
-          Sign out of your DeadlineOS account.
+          Sign out of your Last Minute Saver account.
         </p>
 
         <Button

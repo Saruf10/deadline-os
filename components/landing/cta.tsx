@@ -20,7 +20,7 @@ export default function CTA() {
           </h2>
 
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">
-            Let DeadlineOS organize your day, prioritize your work and help you
+            Let Last Minute Saver organize your day, prioritize your work and help you
             finish what matters before it's too late.
           </p>
 

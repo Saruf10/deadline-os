@@ -2,15 +2,16 @@ import { GoogleGenAI } from "@google/genai";
 import { NextResponse } from "next/server";
 
 const ai = new GoogleGenAI({
-  apiKey: process.env.NEXT_PUBLIC_GEMINI_API_KEY!,
+  apiKey: process.env.GEMINI_API_KEY ?? process.env.NEXT_PUBLIC_GEMINI_API_KEY,
 });
 
 export async function POST(req: Request) {
+  const timeout = AbortSignal.timeout(25_000);
   try {
     const { prompt } = await req.json();
 
     const systemPrompt = `
-You are DeadlineOS AI.
+You are Last Minute Saver AI.
 
 The user describes their day naturally.
 
@@ -45,6 +46,11 @@ Only JSON.
 
     const response = await ai.models.generateContent({
       model: "gemini-2.5-flash",
+      config: {
+        abortSignal: timeout,
+        responseMimeType: "application/json",
+        thinkingConfig: { thinkingBudget: 0 },
+      },
       contents: `${systemPrompt}
 
 ${prompt}`,
@@ -54,6 +60,12 @@ ${prompt}`,
       result: response.text,
     });
   } catch (error) {
+    if (timeout.aborted) {
+      return NextResponse.json(
+        { error: "Gemini took too long to respond. Please try again." },
+        { status: 504 }
+      );
+    }
     console.error(error);
 
     return NextResponse.json(

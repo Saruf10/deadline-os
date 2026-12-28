@@ -12,7 +12,7 @@ const steps = [
     number: "02",
     title: "AI Builds Your Plan",
     description:
-      "DeadlineOS analyzes your deadlines, priorities and available time to generate a realistic schedule.",
+      "Last Minute Saver analyzes your deadlines, priorities and available time to generate a realistic schedule.",
   },
   {
     number: "03",
@@ -32,7 +32,7 @@ export default function HowItWorks() {
         <SectionTitle
           badge="⚡ How It Works"
           title="Three Steps To Stress-Free Productivity"
-          subtitle="DeadlineOS continuously adapts your schedule so you always know what to do next."
+          subtitle="Last Minute Saver continuously adapts your schedule so you always know what to do next."
         />
 
         <div className="mt-16 grid gap-8 md:grid-cols-3">

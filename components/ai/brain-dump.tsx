@@ -17,15 +17,19 @@ export default function BrainDump({
 }) {
   const [prompt, setPrompt] = useState("");
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   async function generate() {
     if (!prompt.trim()) return;
 
+    setError("");
     setLoading(true);
+    const timeout = AbortSignal.timeout(35_000);
 
     try {
       const res = await fetch("/api/generate-schedule", {
         method: "POST",
+        signal: timeout,
         headers: {
           "Content-Type": "application/json",
         },
@@ -35,6 +39,10 @@ export default function BrainDump({
       });
 
       const data = await res.json();
+      if (!res.ok) {
+        setError(data.error || "Failed to generate a schedule. Please try again.");
+        return;
+      }
 
       let parsed;
 
@@ -46,17 +54,20 @@ export default function BrainDump({
 
         parsed = JSON.parse(clean);
       } catch {
-        alert("Gemini returned invalid JSON.");
+        setError("Gemini returned a schedule the planner couldn't read. Please try again.");
         return;
       }
 
       onGenerate(parsed);
-    } catch (err) {
-      console.error(err);
-      alert("Failed to generate schedule.");
+    } catch {
+      setError(
+        timeout.aborted
+          ? "The schedule request timed out. Please try again."
+          : "Failed to generate a schedule. Please try again."
+      );
+    } finally {
+      setLoading(false);
     }
-
-    setLoading(false);
   }
 
   return (
@@ -125,6 +136,11 @@ Optimize my day while avoiding burnout.
           </>
         )}
       </Button>
+      {error && (
+        <p role="alert" className="mt-3 text-sm text-destructive">
+          {error}
+        </p>
+      )}
 
     </div>
   );

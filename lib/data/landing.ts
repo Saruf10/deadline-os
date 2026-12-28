@@ -11,7 +11,7 @@ export const HERO = {
   title: "Never Miss What Matters.",
 
   subtitle:
-    "DeadlineOS uses AI to prioritize your work, build smart schedules, predict missed deadlines, and help you finish everything on time.",
+    "Last Minute Saver uses AI to prioritize your work, build smart schedules, predict missed deadlines, and help you finish everything on time.",
 
   primaryButton: "Get Started",
 
