@@ -6,7 +6,7 @@ Last Minute Saver is a deadline tracker and AI day planner. Track assignments an
 
 ## Features
 
-- **Task management** — Create, edit, complete, and delete tasks with priorities, deadlines, and estimated durations.
+- **Task management** — Create, complete, and delete tasks with priorities, deadlines, and estimated durations.
 - **Dashboard and calendar** — Review task completion, spot overdue work, and see deadlines by date.
 - **AI Planner** — Describe your day in plain language, review the schedule Gemini generates, and save it to your task list.
 - **AI Rescue** — Get a rescheduling suggestion for a missed deadline.
